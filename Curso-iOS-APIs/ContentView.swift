@@ -41,6 +41,21 @@ struct ContentView: View {
                 NavigationLink(destination: VistaWebKit()) {
                     Text("Webview con WebKit")
                 }
+                NavigationLink(destination: VistaFicheros()) {
+                    Text("Ir a Ficheros")
+                }
+                
+                /* Launch Screen:
+                 - Ir a configuración en Target > Info.
+                 - Añadir a clave Launch Screen (con el +)
+                 - Dentro configurar:
+                   - Image Name
+                   - Background color
+                 */
+                
+                NavigationLink(destination: VistaThemes()) {
+                    Text("Ir a Temas")
+                }
             }
         }
     }

@@ -25,13 +25,40 @@ struct WebView: UIViewRepresentable {
         return WKWebView(frame: .zero, configuration: config)
     }
     
-    
+    func updateUIView(_ webView: WKWebView, context: Context) {
+        switch content {
+        case .link(let url):
+            if webView.url != url {
+                let request = URLRequest(url: url)
+                webView.load(request)
+            }
+        case .localHtml(let htmlString):
+            webView.loadHTMLString(htmlString, baseURL: nil)
+        }
+    }
 }
 
 
 struct VistaWebKit: View {
-    var body: some View {
+//    let webContent = WebContent.link(URL(string: "https://www.google.com")!)
 
+    let webContent = WebContent.localHtml("""
+        <html>
+            <head>
+                <style>
+                    h1 { color: blue; }
+                </style>
+            </head>
+            <body>
+                <h1>Hola!</h1>
+                <p>Estoy es HTML renderizado.</p>
+                <button onclick="alert('¡Pulsado!')">Púlsame</button>
+            </body>
+        </html>
+        """)
+    
+    var body: some View {
+        WebView(content: webContent)
     }
 }
 
